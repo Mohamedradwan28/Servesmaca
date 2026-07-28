@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمات مكة للنظافه و التعقيم | شركة تنظيف بمكة المكرمة - 0537878866</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #fbbf24;
+            --gold: #d4af37;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gradient-1: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            --gradient-2: linear-gradient(135deg, #d4af37 0%, #fbbf24 100%);
+            --gradient-3: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-hero: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+            --gradient-shine: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f8fafc 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--light);
+            color: #334155;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: var(--gradient-1); border-radius: 5px; }
+
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-hero);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loader-icon {
+            font-size: 4rem;
+            color: var(--gold);
+            animation: diamondSpin 2s ease-in-out infinite;
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes diamondSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            transform: rotate(-5deg);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(0deg) scale(1.1);
+        }
+
+        .logo-text h1 {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: white;
+            line-height: 1.2;
+            transition: color 0.3s ease;
+        }
+
+        .navbar.scrolled .logo-text h1 {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text span {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar.scrolled .logo-text span {
+            color: #64748b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .navbar.scrolled .nav-links a {
+            color: var(--dark);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-2);
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gradient-2);
+            color: white !important;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            white-space: nowrap;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6);
+        }
+
+        .nav-cta::after {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: white;
+            background: none;
+            border: none;
+            padding: 10px;
+        }
+
+        .navbar.scrolled .mobile-menu-btn {
+            color: var(--dark);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: white;
+            z-index: 1001;
+            padding: 100px 40px 40px;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.2);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            color: var(--dark);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+        }
+
+        .mobile-menu ul li {
+            margin-bottom: 25px;
+        }
+
+        .mobile-menu ul li a {
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .mobile-menu .nav-cta {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 150px 20px 80px;
+            overflow: hidden;
+            background: var(--gradient-hero);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255,255,255,0.05) 1px, transparent 1px),
+                radial-gradient(circle at 80% 60%, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            color: white;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-badge i {
+            color: var(--gold);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            color: white;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 18px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(37, 211, 102, 0.4);
+            order: 1;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(37, 211, 102, 0.6);
+        }
+
+        .btn-call {
+            background: var(--gradient-2);
+            color: white;
+            padding: 18px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+            order: 2;
+        }
+
+        .btn-call:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.6);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.8s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeIn 1.5s ease 0.5s backwards;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            border: 3px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            padding: 20px 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+            animation: floatCard 3s ease-in-out infinite;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .floating-card.card-1 {
+            top: 10%;
+            right: -10%;
+            animation-delay: 0s;
+        }
+
+        .floating-card.card-2 {
+            bottom: 15%;
+            left: -5%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating-card i {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .floating-card h3 {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 3px;
+        }
+
+        .floating-card p {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            color: var(--dark);
+        }
+
+        .section-title span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-images {
+            position: relative;
+        }
+
+        .about-img-main {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            transform: rotate(-3deg);
+            transition: transform 0.3s ease;
+        }
+
+        .about-img-main:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .about-img-main img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-img-secondary {
+            position: absolute;
+            bottom: -40px;
+            right: -30px;
+            width: 250px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transform: rotate(8deg);
+            transition: transform 0.3s ease;
+        }
+
+        .about-img-secondary:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .about-img-secondary img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .experience-badge {
+            position: absolute;
+            top: 30px;
+            right: -20px;
+            background: var(--gradient-2);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .experience-badge .years {
+            font-size: 2.5rem;
+            font-weight: 900;
+            display: block;
+            line-height: 1;
+        }
+
+        .experience-badge .text {
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        .about-content h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 25px;
+            line-height: 1.3;
+            color: var(--dark);
+        }
+
+        .about-content h2 span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content > p {
+            color: #64748b;
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+        }
+
+        .about-feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .about-feature-text h3 {
+            font-size: 1.05rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .about-feature-text p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Services Section */
+        .services {
+            background: #f8fafc;
+        }
+
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(99, 102, 241, 0.2);
+        }
+
+        .service-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+
+        .service-icon {
+            position: absolute;
+            bottom: -30px;
+            left: 30px;
+            width: 65px;
+            height: 65px;
+            background: var(--gradient-1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .service-content {
+            padding: 50px 25px 25px;
+        }
+
+        .service-content h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .service-content p {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .service-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: gap 0.3s ease;
+        }
+
+        .service-card:hover .service-link {
+            gap: 15px;
+        }
+
+        /* Why Choose Us */
+        .why-us {
+            background: white;
+        }
+
+        .why-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .why-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            background: var(--gradient-1);
+            transition: all 0.5s ease;
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+
+        .why-card:hover::before {
+            width: 500px;
+            height: 500px;
+            opacity: 0.1;
+        }
+
+        .why-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+        }
+
+        .why-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: var(--gradient-1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: white;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.4s ease;
+        }
+
+        .why-card:hover .why-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .why-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .why-card p {
+            color: #64748b;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+            font-size: 0.95rem;
+        }
+
+        /* Areas Section */
+        .areas {
+            background: #f8fafc;
+        }
+
+        .areas-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .area-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .area-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.15);
+        }
+
+        .area-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .area-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: white;
+        }
+
+        .testimonials-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: #f8fafc;
+            border-radius: 25px;
+            padding: 35px;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 6rem;
+            color: var(--primary);
+            opacity: 0.15;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-stars {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-text {
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 1.3rem;
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 3px;
+        }
+
+        .author-info p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: var(--gradient-hero);
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+        }
+
+        .cta::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+        }
+
+        .cta-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            padding: 18px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .btn-outline-white {
+            background: transparent;
+            color: white;
+            padding: 18px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-white:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #f8fafc;
+        }
+
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .contact-info > p {
+            color: #64748b;
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+        }
+
+        .contact-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contact-card:hover {
+            transform: translateX(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.1);
+        }
+
+        .contact-card-icon {
+            width: 65px;
+            height: 65px;
+            background: var(--gradient-1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .contact-card-content h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .contact-card-content p, .contact-card-content a {
+            color: #64748b;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card:hover .contact-card-content a {
+            color: var(--primary);
+        }
+
+        .contact-image {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .contact-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 60px 20px 30px;
+            color: white;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand .logo-text h1 {
+            color: white;
+        }
+
+        .footer-brand p {
+            color: #94a3b8;
+            line-height: 1.8;
+            margin: 20px 0 25px;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient-2);
+            transform: translateY(-5px);
+        }
+
+        .footer-column h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--gold);
+            padding-right: 5px;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* Floating Buttons */
+        .darko-whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+            z-index: 9999;
+            transition: all 0.3s ease;
+            animation: waPulse 2s infinite;
+        }
+
+        .darko-whatsapp-float:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.7);
+        }
+
+        .darko-call-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 65px;
+            height: 65px;
+            background: var(--gradient-2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
+            z-index: 9999;
+            transition: all 0.3s ease;
+            animation: callPulse 2s infinite;
+        }
+
+        .darko-call-float:hover {
+            transform: scale(1.15) rotate(-10deg);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.7);
+        }
+
+        .darko-whatsapp-float::before,
+        .darko-call-float::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            animation: ripple 2s ease-out infinite;
+            z-index: -1;
+        }
+
+        .darko-whatsapp-float::before { background: #25D366; }
+        .darko-call-float::before { background: #d4af37; }
+
+        .darko-whatsapp-float::after,
+        .darko-call-float::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 80px;
+            background: rgba(15, 23, 42, 0.95);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .darko-whatsapp-float:hover::after,
+        .darko-call-float:hover::after {
+            opacity: 1;
+            visibility: visible;
+            bottom: 85px;
+        }
+
+        .darko-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff3b3b;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border: 2px solid white;
+            animation: badgeBounce 1.5s infinite;
+        }
+
+        @keyframes waPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        @keyframes callPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.05) rotate(-5deg); }
+            75% { transform: scale(1.05) rotate(5deg); }
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        @keyframes badgeBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container,
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .floating-card {
+                display: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about-img-secondary {
+                right: 20px;
+                bottom: -30px;
+                width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links,
+            .nav-cta {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero {
+                padding: 120px 20px 60px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.05rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn-whatsapp,
+            .btn-call {
+                width: 100%;
+                justify-content: center;
+                padding: 16px 25px;
+                order: initial;
+            }
+
+            .btn-whatsapp { order: 1; }
+            .btn-call { order: 2; }
+
+            .hero-stats {
+                justify-content: space-around;
+                width: 100%;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 80px 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid,
+            .why-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta h2 {
+                font-size: 2rem;
+            }
+
+            .cta p {
+                font-size: 1.05rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn-white,
+            .btn-outline-white {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .contact-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-img-secondary {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                width: 100%;
+                margin-top: 20px;
+                transform: rotate(0);
+            }
+
+            .experience-badge {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-top: 20px;
+                display: inline-block;
+            }
+
+            .darko-whatsapp-float,
+            .darko-call-float {
+                width: 58px;
+                height: 58px;
+                font-size: 1.7rem;
+                bottom: 20px;
+            }
+
+            .darko-whatsapp-float { right: 20px; }
+            .darko-call-float { left: 20px; }
+
+            .darko-whatsapp-float::after,
+            .darko-call-float::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .logo-text h1 {
+                font-size: 1.3rem;
+            }
+
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-icon">
+                <i class="fas fa-gem"></i>
+            </div>
+            <div class="loader-text">خدمات مكة للنظافه و التعقيم</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>خدمات مكة للنظافه و التعقيم</h1>
+                    <span>شركة تنظيف بمكة المكرمة</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#why-us">لماذا نحن</a></li>
+                <li><a href="#areas">أحياء مكة</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+
+            <a href="tel:0537878866" class="nav-cta">
+                <i class="fas fa-phone"></i>
+                0537878866
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="mobileMenuClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#services">خدماتنا</a></li>
+            <li><a href="#why-us">لماذا نحن</a></li>
+            <li><a href="#areas">أحياء مكة</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+        <a href="tel:0537878866" class="nav-cta">
+            <i class="fas fa-phone"></i>
+            0537878866
+        </a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-gem"></i>
+                    <span>خدمات مكة للنظافه و التعقيم - الأفضل في مكة المكرمة</span>
+                </div>
+                
+                <h1>
+                    شركة <span>خدمات مكة للنظافه و التعقيم</span><br>
+                    لتنظيف شامل بمكة المكرمة
+                </h1>
+                
+                <p>
+                    شركة خدمات مكة للنظافه و التعقيم الرائدة في خدمات التنظيف الشاملة بمكة المكرمة. 
+                    نقدم خدمات تنظيف الفلل والشقق والسجاد والكنب والمنازل والخزانات 
+                    بأحدث الأجهزة وأفضل المواد الآمنة على الصحة.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="https://wa.me/966537878866" class="btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        واتس أب
+                    </a>
+                    <a href="tel:0537878866" class="btn-call">
+                        <i class="fas fa-phone-alt"></i>
+                        اتصل الآن
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="15">0</div>
+                        <div class="stat-label">سنة خبرة</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="20000">0</div>
+                        <div class="stat-label">عميل بمكة</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="100">0</div>
+                        <div class="stat-label">% ضمان الجودة</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="hero-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800" alt="شركة تنظيف بمكة">
+                </div>
+                
+                <div class="floating-card card-1">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>مواد آمنة</h3>
+                    <p>معتمدة من الصحة</p>
+                </div>
+
+                <div class="floating-card card-2">
+                    <i class="fas fa-clock"></i>
+                    <h3>خدمة 24/7</h3>
+                    <p>طوال أيام الأسبوع</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-images reveal">
+                <div class="about-img-main">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800" alt="عن الشركة">
+                </div>
+                <div class="about-img-secondary">
+                    <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=400" alt="فريق العمل">
+                </div>
+                <div class="experience-badge">
+                    <span class="years">15+</span>
+                    <span class="text">سنة خبرة بمكة</span>
+                </div>
+            </div>
+
+            <div class="about-content reveal">
+                <h2>نحن <span>الخيار الأول</span><br>للتنظيف في مكة المكرمة</h2>
+                <p>
+                    شركة خدمات مكة للنظافه و التعقيم متخصصة في جميع خدمات التنظيف الشاملة في مكة 
+                    المكرمة. نخدم جميع أحياء مكة من الفلل والشقق والمنازل والمكاتب. 
+                    نستخدم أحدث الأجهزة والمعدات المتطورة مع مواد تنظيف آمنة ومعتمدة 
+                    من وزارة الصحة.
+                </p>
+
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="about-feature-text">
+                            <h3>مواد آمنة</h3>
+                            <p>صديقة للبيئة والصحة</p>
+                        </div>
+                    </div>
+
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="about-feature-text">
+                            <h3>فريق محترف</h3>
+                            <p>عمالة مدربة وماهرة</p>
+                        </div>
+                    </div>
+
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="about-feature-text">
+                            <h3>أجهزة حديثة</h3>
+                            <p>أحدث معدات التنظيف</p>
+                        </div>
+                    </div>
+
+                    <div class="about-feature">
+                        <div class="about-feature-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <div class="about-feature-text">
+                            <h3>أسعار منافسة</h3>
+                            <p>بدون أي رسوم خفية</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="tel:0537878866" class="btn-call">
+                    <i class="fas fa-phone-alt"></i>
+                    احصل على عرض سعر مجاني
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header reveal">
+            <div class="section-badge">خدماتنا المتميزة</div>
+            <h2 class="section-title">خدمات <span>تنظيف شاملة</span> في مكة</h2>
+            <p class="section-subtitle">
+                نقدم لك كل ما تحتاجه لتنظيف منزلك ومقر عملك بأعلى جودة في مكة المكرمة
+            </p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShe0bcdMXpGH7wqvek5vHuAIIDsHngXwPvgjCK-lyOow&s=10" alt="تنظيف فلل">
+                </div>
+                <div class="service-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="service-content">
+                    <h3>تنظيف الفلل</h3>
+                    <p>
+                        تنظيف شامل للفلل بمكة من الداخل والخارج بما فيها 
+                        الحدائق والمسابح والواجهات بأحدث المعدات وأفضل المواد.
+                    </p>
+                    <a href="tel:0537878866" class="service-link">
+                        احجز الآن <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600" alt="تنظيف شقق">
+                </div>
+                <div class="service-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="service-content">
+                    <h3>تنظيف الشقق</h3>
+                    <p>
+                        تنظيف شامل للشقق والمنازل بمكة بجميع الغرف والمطابخ 
+                        والحمامات مع تعقيم وتطهير كامل لجميع الأسطح.
+                    </p>
+                    <a href="tel:0537878866" class="service-link">
+                        احجز الآن <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLuKGKg6et_QaIpKBLISPDVvJkgYkc08FtAZMqyMdLFA&s=10" alt="تنظيف سجاد">
+                </div>
+                <div class="service-icon">
+                    <i class="fas fa-rug"></i>
+                </div>
+                <div class="service-content">
+                    <h3>تنظيف السجاد والموكيت</h3>
+                    <p>
+                        تنظيف السجاد والموكيت بالبخار وأفضل مواد التنظيف 
+                        لإزالة البقع الصعبة والأوساخ مع الحفاظ على الألوان.
+                    </p>
+                    <a href="tel:0537878866" class="service-link">
+                        احجز الآن <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600" alt="تنظيف كنب">
+                </div>
+                <div class="service-icon">
+                    <i class="fas fa-couch"></i>
+                </div>
+                <div class="service-content">
+                    <h3>تنظيف الكنب والمجالس</h3>
+                    <p>
+                        تنظيف وتعقيم الكنب والمجالس والستائر بالبخار لإزالة 
+                        البقع والجراثيم مع الحفاظ على جودة القماش.
+                    </p>
+                    <a href="tel:0537878866" class="service-link">
+                        احجز الآن <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-image">
+                    <img src="https://d2pi0n2fm836iz.cloudfront.net/309427/01092025202938678031b2121c5.jpg" alt="تنظيف خزانات">
+                </div>
+                <div class="service-icon">
+                    <i class="fas fa-water"></i>
+                </div>
+                <div class="service-content">
+                    <h3>تنظيف الخزانات</h3>
+                    <p>
+                        تنظيف وتعقيم خزانات المياه العلوية والأرضية بمكة 
+                        بأحدث الطرق لضمان مياه نظيفة وآمنة لعائلتك.
+                    </p>
+                    <a href="tel:0537878866" class="service-link">
+                        احجز الآن <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+
+            
+            <div class="service-card reveal">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1584820927498-cfe57152696f?w=600" alt="تعقيم">
+                </div>
+                <div class="service-icon">
+                    <i class="fas fa-viruses"></i>
+                </div>
+                <div class="service-content">
+                    <h3>التعقيم والتطهير</h3>
+                    <p>
+                        خدمات تعقيم وتطهير شاملة ضد الفيروسات والبكتيريا 
+                        باستخدام مواد معتمدة من وزارة الصحة وآمنة تماماً.
+                    </p>
+                    <a href="tel:0537878866" class="service-link">
+                        احجز الآن <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+
+      
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us" id="why-us">
+        <div class="section-header reveal">
+            <div class="section-badge">لماذا نحن</div>
+            <h2 class="section-title">لماذا تختار <span>خدمات مكة للنظافه و التعقيم</span>؟</h2>
+            <p class="section-subtitle">
+                مميزات تجعلنا الخيار الأول لأهالي مكة المكرمة
+            </p>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-card reveal">
+                <div class="why-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>خبرة 15 سنة بمكة</h3>
+                <p>
+                    أكثر من 15 عاماً من الخبرة في خدمة أهالي مكة المكرمة 
+                    مع آلاف العملاء الراضين عن خدماتنا.
+                </p>
+            </div>
+
+            <div class="why-card reveal">
+                <div class="why-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>مواد آمنة</h3>
+                <p>
+                    نستخدم مواد تنظيف صديقة للبيئة ومعتمدة من وزارة الصحة 
+                    آمنة على الأطفال والحيوانات الأليفة.
+                </p>
+            </div>
+
+            <div class="why-card reveal">
+                <div class="why-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>فريق محترف</h3>
+                <p>
+                    عمالة مدربة على أعلى مستوى ومدربة على استخدام أحدث 
+                    الأجهزة والمعدات بشكل احترافي.
+                </p>
+            </div>
+
+            <div class="why-card reveal">
+                <div class="why-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>أجهزة حديثة</h3>
+                <p>
+                    نستخدم أحدث أجهزة التنظيف بالبخار والمعدات المتطورة 
+                    لضمان نتائج مبهرة في أقل وقت.
+                </p>
+            </div>
+
+            <div class="why-card reveal">
+                <div class="why-icon">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <h3>أسعار منافسة</h3>
+                <p>
+                    نقدم أفضل الأسعار في مكة مع جودة خدمة عالية وعروض 
+                    وخصومات مستمرة طوال العام.
+                </p>
+            </div>
+
+            <div class="why-card reveal">
+                <div class="why-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>خدمة 24 ساعة</h3>
+                <p>
+                    متاحون على مدار الساعة طوال أيام الأسبوع لخدمة أهالي 
+                    مكة في أي وقت تحتاجنا فيه.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Areas Section -->
+    <section class="areas" id="areas">
+        <div class="section-header reveal">
+            <div class="section-badge">أحياء مكة المكرمة</div>
+            <h2 class="section-title">نغطي <span>جميع أحياء مكة</span></h2>
+            <p class="section-subtitle">
+                خدماتنا متاحة في جميع أحياء ومناطق مكة المكرمة وضواحيها
+            </p>
+        </div>
+
+        <div class="areas-grid">
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>العزيزية</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>الششة</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>العوالي</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>النسيم</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>الزاهر</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>الصفا</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>الشرائع</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>بحرة</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>الكعكية</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>المسفلة</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>الحجون</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>أجياد</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>الفيصلية</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>العسيلة</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>الشوقية</h3>
+            </div>
+            <div class="area-card reveal">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>الرصيفة</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="section-header reveal">
+            <div class="section-badge">آراء العملاء</div>
+            <h2 class="section-title">ماذا يقول <span>عملاؤنا في مكة</span>؟</h2>
+            <p class="section-subtitle">
+                ثقة أهالي مكة المكرمة هي أكبر شهادة على جودة خدماتنا
+            </p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">
+                    خدمة ممتازة من شركة خدمات مكة للنظافه و التعقيم. نظفوا فيلتي في حي 
+                    العزيزية بالكامل بشكل احترافي جداً. الفريق محترم ومنظم.
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">أم</div>
+                    <div class="author-info">
+                        <h4>أبو محمد</h4>
+                        <p>حي العزيزية - مكة</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">
+                    تعاملت معهم في تنظيف السجاد والكنب بشقتي في حي الششة 
+                    وكانت النتيجة رائعة. المواد آمنة والرائحة جميلة.
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">ن</div>
+                    <div class="author-info">
+                        <h4>نورة الحربي</h4>
+                        <p>حي الششة - مكة</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">
+                    خدمة تنظيف الخزانات كانت ممتازة في فيلتنا بالعوالي. 
+                    الفريق محترف جداً والالتزام بالمواعيد ممتاز. أنصح بهم.
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">خ</div>
+                    <div class="author-info">
+                        <h4>خالد القرشي</h4>
+                        <p>حي العوالي - مكة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-container reveal">
+            <h2>جاهز لتنظيف منزلك في مكة؟</h2>
+            <p>
+                اتصل بنا الآن واحصل على عرض سعر مجاني ومعاينة بدون أي التزام
+            </p>
+            <div class="cta-buttons">
+                <a href="tel:0537878866" class="btn-white">
+                    <i class="fas fa-phone-alt"></i>
+                    0537878866
+                </a>
+                <a href="https://wa.me/966537878866" class="btn-outline-white" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    تواصل عبر واتس أب
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header reveal">
+            <div class="section-badge">تواصل معنا</div>
+            <h2 class="section-title">نحن هنا <span>لخدمتك في مكة</span></h2>
+            <p class="section-subtitle">
+                تواصل معنا الآن واحصل على استشارة مجانية
+            </p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info reveal">
+                <h3>معلومات التواصل</h3>
+                <p>
+                    نحن متواجدون على مدار الساعة لخدمة أهالي مكة المكرمة. 
+                    لا تتردد في التواصل معنا لأي استفسار أو لحجز موعد.
+                </p>
+
+                <div class="contact-cards">
+                    <a href="tel:0537878866" class="contact-card">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-card-content">
+                            <h4>الاتصال المباشر</h4>
+                            <a href="tel:0537878866">0537878866</a>
+                            <p>متاح 24 ساعة يومياً</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/966537878866" class="contact-card" target="_blank">
+                        <div class="contact-card-icon" style="background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-card-content">
+                            <h4>واتس أب</h4>
+                            <a href="https://wa.me/966537878866">0537878866</a>
+                            <p>للحجز والاستفسار السريع</p>
+                        </div>
+                    </a>
+
+                    <div class="contact-card">
+                        <div class="contact-card-icon" style="background: var(--gradient-2);">
+                            <i class="fas fa-kaaba"></i>
+                        </div>
+                        <div class="contact-card-content">
+                            <h4>منطقة الخدمة</h4>
+                            <p>مكة المكرمة وضواحيها</p>
+                            <p>جميع الأحياء</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-image reveal">
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800" alt="تواصل معنا">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>خدمات مكة للنظافه و التعقيم</h1>
+                            <span>شركة تنظيف بمكة المكرمة</span>
+                        </div>
+                    </a>
+                    <p>
+                        شركة رائدة في مجال التنظيف الشامل في مكة المكرمة. 
+                        نقدم خدمات متكاملة بأعلى معايير الجودة والأمان.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-snapchat"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#areas">أحياء مكة</a></li>
+                        <li><a href="#contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>خدماتنا</h4>
+                    <ul>
+                        <li><a href="#">تنظيف فلل وشقق</a></li>
+                        <li><a href="#">تنظيف سجاد وكنب</a></li>
+                        <li><a href="#">تنظيف خزانات</a></li>
+                        <li><a href="#">تنظيف مسابح</a></li>
+                        <li><a href="#">التعقيم والتطهير</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>تواصل معنا</h4>
+                    <ul>
+                        <li>
+                            <a href="tel:0537878866">
+                                <i class="fas fa-phone"></i>
+                                0537878866
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/966537878866">
+                                <i class="fab fa-whatsapp"></i>
+                                واتس أب
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-kaaba"></i>
+                                مكة المكرمة
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2026 خدمات مكة للنظافه و التعقيم - جميع الحقوق محفوظة | 
+                    <span style="color: var(--gold);">0537878866</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/966537878866" class="darko-whatsapp-float" target="_blank" data-tooltip="تواصل معنا عبر واتس أب">
+        <span class="darko-badge">1</span>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <a href="tel:0537878866" class="darko-call-float" data-tooltip="اتصل بنا الآن">
+        <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+
+        function openMenu() {
+            mobileMenu.classList.add('active');
+            mobileMenuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.remove('active');
+            mobileMenuOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMenu);
+        mobileMenuClose.addEventListener('click', closeMenu);
+        mobileMenuOverlay.addEventListener('click', closeMenu);
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // Animated Counter
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString() + (target === 100 ? '%' : '+');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+
+                    if (entry.target.classList.contains('stat-item')) {
+                        const counter = entry.target.querySelector('.stat-number');
+                        if (counter && counter.textContent === '0') {
+                            animateCounter(counter);
+                        }
+                    }
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal, .stat-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
